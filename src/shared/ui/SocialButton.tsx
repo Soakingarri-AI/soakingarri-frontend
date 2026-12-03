@@ -1,19 +1,20 @@
 import React from 'react';
 import { Button } from './Button';
+import { useComingSoon } from './ComingSoon';
 
 interface SocialButtonProps {
   provider: 'google' | 'apple';
-  onClick?: () => void;
   className?: string;
 }
 
-export const SocialButton: React.FC<SocialButtonProps> = ({ provider, onClick, className = '' }) => {
+export const SocialButton: React.FC<SocialButtonProps> = ({ provider, className = '' }) => {
+  const comingSoon = useComingSoon();
   const isGoogle = provider === 'google';
   
   return (
     <Button 
       variant="outline" 
-      onClick={onClick}
+      onClick={() => comingSoon(`${isGoogle ? 'Google' : 'Apple'} sign-in`)}
       className={`flex-1 flex gap-2 items-center justify-center border-gray-600 bg-[#0f172a] hover:bg-[#1e293b] hover:border-gray-500 text-sm py-2 px-4 h-[44px] ${className}`}
     >
       {isGoogle ? (

@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { Plus, Mic, Send } from 'lucide-react';
+import { useComingSoon } from '@/shared/ui';
 import { PendingAttachmentChip } from './Attachments';
 import type { PendingAttachment } from '../types';
 
@@ -28,6 +29,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
   onFilesSelected,
   onRemoveAttachment,
 }) => {
+  const comingSoon = useComingSoon();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -94,6 +96,8 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
+              onClick={() => comingSoon('Voice input')}
+              aria-label="Voice input"
               className="w-10 h-10 rounded-full hover:bg-white/10 flex items-center justify-center text-gray-300 transition-colors"
             >
               <Mic className="w-5 h-5" />

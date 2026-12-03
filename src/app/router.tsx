@@ -17,6 +17,7 @@ import { Dashboard } from '@/features/dashboard';
 import { History } from '@/features/history';
 import { Settings } from '@/features/settings';
 import { Profile } from '@/features/profile';
+import { ComingSoonPage } from '@/shared/ui';
 
 // Pages render inside a layout route, so a new page only needs a <Route> here
 // under the right layout; it never wraps itself in the layout.
@@ -42,6 +43,24 @@ export const AppRouter: React.FC = () => (
         <Route path={ROUTES.settings} element={<Settings />} />
         <Route path={ROUTES.changePassword} element={<ChangePassword />} />
         <Route path={ROUTES.profile} element={<Profile />} />
+        <Route
+          path={ROUTES.discoveries}
+          element={
+            <ComingSoonPage
+              feature="Discoveries"
+              description="A place to find new topics to explore. We're still working on it."
+            />
+          }
+        />
+        <Route
+          path={ROUTES.saved}
+          element={
+            <ComingSoonPage
+              feature="Saved Files"
+              description="A home for the files you want to keep. We're still working on it."
+            />
+          }
+        />
       </Route>
 
       {/* Catch all to Dashboard */}

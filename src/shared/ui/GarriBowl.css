@@ -1,0 +1,124 @@
+/* Coordinates are in the SVG's own units. The rim runs from x=48 to x=192 at
+   y=118, so the bowl tips about its right lip at (192, 118). */
+.garri-bowl {
+  overflow: visible;
+}
+.garri-bowl text {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ── Mixing ── */
+.gb-vessel {
+  transform-origin: 120px 187px;
+  animation: gb-rock 1.6s ease-in-out infinite alternate;
+}
+.gb-spin {
+  animation: gb-spin 2.6s linear infinite;
+}
+.gb-ripple {
+  animation: gb-ripple 1.4s ease-out infinite;
+}
+.gb-spoon {
+  animation: gb-stir 1.6s linear infinite;
+}
+.gb-word {
+  animation: gb-drop 0.9s cubic-bezier(0.5, 0, 0.8, 0.6) both;
+}
+.gb-ingredient {
+  animation: gb-drop-loop 2.8s linear infinite both;
+}
+.gb-dissolved {
+  fill: #fffaf0;
+  stroke: #2a1905;
+  stroke-width: 3px;
+  paint-order: stroke;
+  animation: gb-dissolve 3s ease-out both;
+}
+
+@keyframes gb-rock {
+  from { transform: rotate(-2deg); }
+  to   { transform: rotate(2deg); }
+}
+@keyframes gb-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes gb-ripple {
+  from { transform: scale(0.3); opacity: 0.8; }
+  to   { transform: scale(2.2); opacity: 0; }
+}
+/* Eight points around the surface ellipse. */
+@keyframes gb-stir {
+  0%, 100% { transform: translate(156px, 118px); }
+  12.5%    { transform: translate(145px, 129px); }
+  25%      { transform: translate(120px, 134px); }
+  37.5%    { transform: translate(95px, 129px); }
+  50%      { transform: translate(84px, 118px); }
+  62.5%    { transform: translate(95px, 107px); }
+  75%      { transform: translate(120px, 102px); }
+  87.5%    { transform: translate(145px, 107px); }
+}
+@keyframes gb-drop {
+  0%   { transform: translate(var(--x), -100px) rotate(var(--tilt)) scale(0.8); opacity: 0; }
+  20%  { transform: translate(var(--x), -94px) rotate(var(--tilt)) scale(1); opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translate(0, 0) scale(0.35); opacity: 0; }
+}
+@keyframes gb-drop-loop {
+  0%        { transform: translate(var(--x), -95px) rotate(0deg); opacity: 0; animation-timing-function: ease-in; }
+  30%       { transform: translate(0, 0) rotate(200deg); opacity: 1; }
+  34%, 100% { transform: translate(0, 2px) rotate(200deg) scale(0.4); opacity: 0; }
+}
+@keyframes gb-dissolve {
+  0%   { opacity: 0; }
+  12%  { opacity: 1; }
+  100% { opacity: 0.45; }
+}
+
+/* ── Pouring ── */
+.is-pouring .gb-vessel {
+  transform-origin: 192px 118px;
+  animation: gb-tip 0.75s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+.is-pouring .gb-contents {
+  animation: gb-empty 1.3s ease-in 0.7s both;
+}
+.gb-stream {
+  animation: gb-stream 1.6s ease-in-out 0.55s both;
+}
+.gb-grain {
+  animation: gb-grain 0.5s linear infinite both;
+}
+
+@keyframes gb-tip {
+  to { transform: translate(-70px, 12px) rotate(68deg); }
+}
+@keyframes gb-empty {
+  to { transform: translateX(40px) scale(0.2); opacity: 0; }
+}
+/* Runs down from the lip, then the tail follows it out. */
+@keyframes gb-stream {
+  0%   { clip-path: inset(0 0 100% 0); }
+  25%  { clip-path: inset(0 0 0 0); }
+  75%  { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(100% 0 0 0); }
+}
+@keyframes gb-grain {
+  from { transform: translateY(0); }
+  to   { transform: translateY(90px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garri-bowl * {
+    animation: none !important;
+  }
+  .gb-word,
+  .gb-ingredient,
+  .gb-ripple {
+    display: none;
+  }
+  .gb-spoon {
+    transform: translate(140px, 118px);
+  }
+}

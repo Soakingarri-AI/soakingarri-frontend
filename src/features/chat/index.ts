@@ -13,3 +13,4 @@ export {
   uploadKeys,
 } from './api/useUploads';
 export type * from './api/types';
+export type { ChatHandoff } from './types';

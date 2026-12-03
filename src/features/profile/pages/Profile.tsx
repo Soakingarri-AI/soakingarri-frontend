@@ -1,7 +1,7 @@
 import React from "react";
-import { Bell, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { useUser, useLogout } from "@/features/auth";
-import { Button, IconButton, PageHeader, StarfieldBackground } from "@/shared/ui";
+import { Button, NotificationsButton, PageHeader, StarfieldBackground } from "@/shared/ui";
 import {
   AchievementsCard,
   ActivityCard,
@@ -17,7 +17,7 @@ export const Profile: React.FC = () => {
   return (
     <>
       <StarfieldBackground />
-      <PageHeader title="Profile" actions={<IconButton icon={Bell} label="Notifications" />} />
+      <PageHeader title="Profile" actions={<NotificationsButton />} />
 
       <div className="relative z-10 flex-1 overflow-y-auto p-8 custom-scrollbar pb-24">
         <div className="max-w-4xl mx-auto flex flex-col gap-6">

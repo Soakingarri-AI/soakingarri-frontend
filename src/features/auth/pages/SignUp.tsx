@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Button, FormError, Input, SocialButton } from "@/shared/ui";
+import { Button, FormError, Input, SocialButton, useComingSoon } from "@/shared/ui";
 import { getFieldMessage, getStatus } from "@/shared/api/errors";
 import { ROUTES, withQuery } from "@/shared/config/routes";
 import { useRegister } from "../api/useAuth";
@@ -11,6 +11,7 @@ export const SignUp: React.FC = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
+  const comingSoon = useComingSoon();
   const registerMutation = useRegister();
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -116,19 +117,21 @@ export const SignUp: React.FC = () => {
 
       <p className="mt-3 text-center text-xs text-white/40">
         By signing up, you agree to our{" "}
-        <a
-          href="#"
+        <button
+          type="button"
+          onClick={() => comingSoon("Terms of Service")}
           className="text-gold/80 hover:text-gold transition-colors"
         >
           Terms of Service
-        </a>{" "}
+        </button>{" "}
         and{" "}
-        <a
-          href="#"
+        <button
+          type="button"
+          onClick={() => comingSoon("Privacy Policy")}
           className="text-gold/80 hover:text-gold transition-colors"
         >
           Privacy Policy
-        </a>
+        </button>
         .
       </p>
     </>

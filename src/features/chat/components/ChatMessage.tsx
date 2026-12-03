@@ -28,7 +28,7 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({ message: msg, userInit
   ) : (
     <div className="flex gap-4">
       <div className="w-8 h-8 rounded-full bg-[#111] flex items-center justify-center shrink-0 border border-yellow-700/50 shadow-[0_0_10px_rgba(217,119,6,0.3)]">
-        <div className="w-3 h-1.5 bg-yellow-500 rounded-full blur-[0.5px]"></div>
+        <img src="/logo.png" alt="" className="w-5 object-contain" />
       </div>
       <div
         className={`glass-panel px-6 py-5 rounded-2xl rounded-tl-sm max-w-3xl leading-relaxed ${

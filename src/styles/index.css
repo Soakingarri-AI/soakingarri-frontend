@@ -170,3 +170,29 @@ input:-webkit-autofill:focus {
 .loading-ring {
   animation: pulse-ring 2s ease-in-out infinite;
 }
+
+/* ── Chat: answer poured from the garri bowl ────────────────── */
+.bowl-indicator {
+  display: flex;
+  align-items: center;
+  height: 200px;
+  flex-shrink: 0;
+  scroll-margin-top: 1rem;
+}
+/* Collapses once empty; the negative margin absorbs the list's gap-6. */
+.bowl-indicator-leave {
+  animation: bowl-leave 0.4s ease-in-out 2.1s both;
+}
+@keyframes bowl-leave {
+  from { height: 200px; margin-bottom: 0; opacity: 1; }
+  to   { height: 0; margin-bottom: -1.5rem; opacity: 0; }
+}
+
+/* The answer fills in from the top as the stream reaches it. */
+.answer-poured {
+  animation: answer-pour 1.2s ease-out 0.85s both;
+}
+@keyframes answer-pour {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}

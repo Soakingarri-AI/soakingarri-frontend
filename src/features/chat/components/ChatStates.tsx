@@ -46,11 +46,3 @@ export const ChatNotFound: React.FC<{ onNewChat: () => void }> = ({ onNewChat })
     </Button>
   </div>
 );
-
-/** Spinner shown while the assistant is answering. */
-export const ThinkingIndicator: React.FC = () => (
-  <div className="flex gap-4 items-center pl-1">
-    <div className="w-5 h-5 rounded-full border-2 border-amber-500 border-t-transparent animate-spin"></div>
-    <span className="text-sm font-medium text-amber-500">Thinking</span>
-  </div>
-);

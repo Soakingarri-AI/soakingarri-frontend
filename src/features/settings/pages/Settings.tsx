@@ -1,7 +1,14 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bell, BellRing, ChevronDown, Eye, KeyRound, Save, Shield, Sliders } from 'lucide-react';
-import { Button, IconButton, PageHeader, SearchInput, StarfieldBackground } from '@/shared/ui';
+import { BellRing, ChevronDown, Eye, KeyRound, Save, Shield, Sliders } from 'lucide-react';
+import {
+  Button,
+  NotificationsButton,
+  PageHeader,
+  SearchInput,
+  StarfieldBackground,
+  useComingSoon,
+} from '@/shared/ui';
 import { ROUTES } from '@/shared/config/routes';
 import { SettingRow, SettingsSection, SettingsSideMenu, ToggleList } from '../components';
 
@@ -18,6 +25,7 @@ const NOTIFICATION_TOGGLES = [
 
 export const Settings: React.FC = () => {
   const navigate = useNavigate();
+  const comingSoon = useComingSoon();
 
   return (
     <>
@@ -26,8 +34,13 @@ export const Settings: React.FC = () => {
         title="Settings"
         actions={
           <>
-            <SearchInput placeholder="Search Settings" />
-            <IconButton icon={Bell} label="Notifications" />
+            <SearchInput
+              placeholder="Search Settings"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') comingSoon('Settings search');
+              }}
+            />
+            <NotificationsButton />
           </>
         }
       />
@@ -45,7 +58,10 @@ export const Settings: React.FC = () => {
                   <KeyRound className="w-3.5 h-3.5" />
                   Change Password
                 </button>
-                <button className="bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 px-4 py-1.5 rounded text-xs font-semibold transition-colors">
+                <button
+                  onClick={() => comingSoon('More privacy settings')}
+                  className="bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 px-4 py-1.5 rounded text-xs font-semibold transition-colors"
+                >
                   More Privacy Settings
                 </button>
               </div>
@@ -55,7 +71,10 @@ export const Settings: React.FC = () => {
               <div>
                 <p className="text-sm text-gray-300 font-medium mb-3">AI Model Configuration</p>
                 <p className="text-xs text-gray-500 mb-3">Select the core intelligence powering your workspace.</p>
-                <button className="w-full bg-white/5 border border-white/10 rounded-lg p-3 flex justify-between items-center hover:bg-white/10 transition-colors text-sm">
+                <button
+                  onClick={() => comingSoon('Choosing an AI model')}
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 flex justify-between items-center hover:bg-white/10 transition-colors text-sm"
+                >
                   <span className="text-gray-300">SOAKINGARRI AI (Default)</span>
                   <ChevronDown className="w-4 h-4 text-gray-500" />
                 </button>
@@ -81,7 +100,10 @@ export const Settings: React.FC = () => {
 
       {/* Floating Save Button */}
       <div className="absolute bottom-8 right-8 z-30">
-        <Button className="bg-emerald-500 hover:bg-emerald-400 text-black border-none h-12 px-6 gap-2 shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+        <Button
+          className="bg-emerald-500 hover:bg-emerald-400 text-black border-none h-12 px-6 gap-2 shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+          onClick={() => comingSoon('Saving settings')}
+        >
           <Save className="w-4 h-4" />
           <span className="font-bold">Save Change</span>
         </Button>

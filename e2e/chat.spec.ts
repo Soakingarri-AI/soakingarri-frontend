@@ -64,3 +64,45 @@ test('shows not-found for a chat that does not exist', async ({ page }) => {
   await page.getByRole('button', { name: 'Start a New Chat' }).click();
   await expect(page).toHaveURL('/chat');
 });
+
+test('mixes the question in the bowl, then pours out the answer', async ({ page }) => {
+  let answer = () => {};
+  const held = new Promise<void>((resolve) => (answer = resolve));
+  await page.route('**/api/v1/ask', async (route) => {
+    await held;
+    await route.fulfill({ json: askResponse });
+  });
+  await page.route(`**/api/v1/ask/sessions/${sessionDetail.id}`, (route) =>
+    route.fulfill({ json: sessionDetail })
+  );
+
+  await ask(page, 'hi');
+  const bowl = page.getByRole('status').filter({ hasText: 'Preparing your answer' });
+  await expect(bowl).toBeVisible();
+  await expect(bowl.locator('.gb-word')).toHaveText('hi');
+
+  answer();
+  await expect(bowl.locator('.is-pouring')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Legacy' })).toBeVisible();
+  await expect(bowl).toHaveCount(0);
+});
+
+test('asks a question typed on the dashboard once, on the chat screen', async ({ page }) => {
+  let asked = 0;
+  await page.route('**/api/v1/ask', (route) => {
+    asked += 1;
+    return route.fulfill({ json: askResponse });
+  });
+  await page.route(`**/api/v1/ask/sessions/${sessionDetail.id}`, (route) =>
+    route.fulfill({ json: sessionDetail })
+  );
+
+  await page.goto('/dashboard');
+  const box = page.getByPlaceholder('Ask SOAKINGARRI AI');
+  await box.fill('hi');
+  await box.press('Enter');
+
+  await expect(page).toHaveURL(`/chat/${sessionDetail.id}`);
+  await expect(page.getByRole('heading', { name: 'Legacy' })).toBeVisible();
+  expect(asked).toBe(1);
+});

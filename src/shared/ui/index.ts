@@ -12,3 +12,6 @@ export { PageHeader } from './PageHeader';
 export { StarfieldBackground } from './StarfieldBackground';
 export { FormError } from './FormError';
 export { BrandMark } from './BrandMark';
+export { GarriBowl, type BowlPhase } from './GarriBowl';
+export { ComingSoonPage, ComingSoonProvider, useComingSoon } from './ComingSoon';
+export { NotificationsButton } from './NotificationsButton';

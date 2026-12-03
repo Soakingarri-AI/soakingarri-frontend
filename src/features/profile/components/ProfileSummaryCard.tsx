@@ -1,11 +1,12 @@
 import React from 'react';
 import { Calendar, Edit2, Mail, Medal } from 'lucide-react';
 import type { User } from '@/features/auth';
-import { GlassCard } from '@/shared/ui';
+import { GlassCard, useComingSoon } from '@/shared/ui';
 import { getInitials } from '@/shared/lib/format';
 
 /** Avatar, name, rank and contact details across the top of the profile. */
 export const ProfileSummaryCard: React.FC<{ user?: User }> = ({ user }) => {
+  const comingSoon = useComingSoon();
   const joinedDate = user?.created_at
     ? new Date(user.created_at).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
     : '—';
@@ -16,7 +17,12 @@ export const ProfileSummaryCard: React.FC<{ user?: User }> = ({ user }) => {
         <div className="w-32 h-32 rounded-full overflow-hidden border-2 border-gray-700 bg-emerald-800 flex items-center justify-center">
           <span className="text-4xl font-bold text-white">{getInitials(user?.full_name)}</span>
         </div>
-        <button className="absolute bottom-0 right-0 w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center border-2 border-[#1e293b] hover:bg-emerald-400 transition-colors">
+        <button
+          type="button"
+          onClick={() => comingSoon('Profile photos')}
+          aria-label="Change profile photo"
+          className="absolute bottom-0 right-0 w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center border-2 border-[#1e293b] hover:bg-emerald-400 transition-colors"
+        >
           <Edit2 className="w-4 h-4 text-white" />
         </button>
       </div>

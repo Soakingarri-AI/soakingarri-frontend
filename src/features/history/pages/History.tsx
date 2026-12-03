@@ -1,9 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Modal } from 'antd';
-import { Bell } from 'lucide-react';
 import { useAskSessions, useDeleteAskSession, type AskSessionSummary } from '@/features/chat';
-import { IconButton, PageHeader, SearchInput, StarfieldBackground } from '@/shared/ui';
+import { NotificationsButton, PageHeader, SearchInput, StarfieldBackground } from '@/shared/ui';
 import { ROUTES } from '@/shared/config/routes';
 import { formatDate, formatTime } from '@/shared/lib/format';
 import { HistoryCard } from '../components/HistoryCard';
@@ -47,7 +46,7 @@ export const History: React.FC = () => {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search History"
             />
-            <IconButton icon={Bell} label="Notifications" />
+            <NotificationsButton />
           </>
         }
       />

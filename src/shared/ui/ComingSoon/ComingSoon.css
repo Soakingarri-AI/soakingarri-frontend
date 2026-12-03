@@ -1,0 +1,61 @@
+.coming-soon {
+  background-color: var(--color-ink);
+  background-image: radial-gradient(circle at 75% 45%, rgba(245, 158, 11, 0.22), transparent 55%);
+}
+
+.coming-soon-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, min(16.5cqw, 30vh), 13rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.coming-soon-tape {
+  width: 110%;
+  margin: 1rem -5% 1.75rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  transform: rotate(-1.5deg);
+  background: var(--color-gold);
+  color: #0b0802;
+}
+.coming-soon-tape-track {
+  display: flex;
+  width: max-content;
+  padding: 0.6rem 0;
+  animation: tape-slide 28s linear infinite;
+}
+.coming-soon-tape-track span {
+  padding-right: 2.5rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The track holds two identical halves, so sliding one half loops cleanly. */
+@keyframes tape-slide {
+  to { transform: translateX(-50%); }
+}
+
+.coming-soon-dialog[open] {
+  animation: coming-soon-pop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.coming-soon-dialog::backdrop {
+  background: rgba(1, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+}
+@keyframes coming-soon-pop {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coming-soon-tape-track,
+  .coming-soon-dialog[open] {
+    animation: none;
+  }
+}

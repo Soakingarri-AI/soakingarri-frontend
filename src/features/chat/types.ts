@@ -11,6 +11,11 @@ export interface ChatMessageVM {
   isError?: boolean;
 }
 
+/** Router state for opening the chat screen with a question to ask straight away. */
+export interface ChatHandoff {
+  prompt: string;
+}
+
 // The minimum a message needs to show an attachment it was sent with.
 export interface AttachmentRef {
   id: string;

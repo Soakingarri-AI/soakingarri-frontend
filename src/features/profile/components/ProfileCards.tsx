@@ -1,6 +1,6 @@
 import React from 'react';
 import { Activity, Bookmark, MoreVertical, Trophy, type LucideIcon } from 'lucide-react';
-import { GlassCard } from '@/shared/ui';
+import { GlassCard, useComingSoon } from '@/shared/ui';
 import {
   ACHIEVEMENT_TRACKS,
   ACTIVITY_STATS,
@@ -82,22 +82,27 @@ export const AchievementsCard: React.FC = () => (
   </GlassCard>
 );
 
-export const SavedNotesCard: React.FC = () => (
-  <GlassCard className="p-6">
-    <CardTitle icon={Bookmark}>SAVED NOTES</CardTitle>
-    <div className="space-y-3">
-      {SAVED_NOTES.map((note, i) => (
-        <div
-          key={i}
-          className="bg-emerald-500/20 border border-emerald-500/30 rounded-lg p-3 relative group hover:bg-emerald-500/30 transition-colors cursor-pointer"
-        >
-          <button className="absolute right-2 top-2 text-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity">
-            <MoreVertical className="w-4 h-4" />
-          </button>
-          <h4 className="text-sm text-emerald-400 font-semibold mb-1 truncate pr-6">{note.title}</h4>
-          <p className="text-xs text-emerald-500/80 line-clamp-2">{note.preview}</p>
-        </div>
-      ))}
-    </div>
-  </GlassCard>
-);
+export const SavedNotesCard: React.FC = () => {
+  const comingSoon = useComingSoon();
+
+  return (
+    <GlassCard className="p-6">
+      <CardTitle icon={Bookmark}>SAVED NOTES</CardTitle>
+      <div className="space-y-3">
+        {SAVED_NOTES.map((note, i) => (
+          <div
+            key={i}
+            onClick={() => comingSoon('Saved notes')}
+            className="bg-emerald-500/20 border border-emerald-500/30 rounded-lg p-3 relative group hover:bg-emerald-500/30 transition-colors cursor-pointer"
+          >
+            <button className="absolute right-2 top-2 text-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity">
+              <MoreVertical className="w-4 h-4" />
+            </button>
+            <h4 className="text-sm text-emerald-400 font-semibold mb-1 truncate pr-6">{note.title}</h4>
+            <p className="text-xs text-emerald-500/80 line-clamp-2">{note.preview}</p>
+          </div>
+        ))}
+      </div>
+    </GlassCard>
+  );
+};

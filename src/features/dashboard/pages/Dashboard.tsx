@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "@/features/auth";
-import { useAsk } from "@/features/chat";
+import type { ChatHandoff } from "@/features/chat";
 import { ROUTES } from "@/shared/config/routes";
 import { getFirstName } from "@/shared/lib/format";
+import { useComingSoon } from "@/shared/ui";
 import {
   ActionPills,
   DashboardBackground,
@@ -16,19 +17,15 @@ export const Dashboard: React.FC = () => {
   const { data: user } = useUser();
   const firstName = getFirstName(user?.full_name) ?? "there";
   const navigate = useNavigate();
-  const askMutation = useAsk();
+  const comingSoon = useComingSoon();
   const [prompt, setPrompt] = useState("");
 
-  // Asking from here starts a new session, then hands over to the chat screen.
-  const submitPrompt = (text: string) => {
-    const trimmed = text.trim();
-    if (!trimmed || askMutation.isPending) return;
-    askMutation.mutate(
-      { prompt: trimmed },
-      {
-        onSuccess: (data) => navigate(ROUTES.chatSession(data.session_id)),
-      }
-    );
+  // The chat screen asks the question, so the answer is mixed and poured there.
+  const submitPrompt = () => {
+    const trimmed = prompt.trim();
+    if (!trimmed) return;
+    const state: ChatHandoff = { prompt: trimmed };
+    navigate(ROUTES.chat, { state });
   };
 
   return (
@@ -50,17 +47,10 @@ export const Dashboard: React.FC = () => {
             <PromptBox
               value={prompt}
               onChange={setPrompt}
-              onSubmit={() => submitPrompt(prompt)}
-              busy={askMutation.isPending}
+              onSubmit={submitPrompt}
             />
 
-            {askMutation.isError && (
-              <p className="text-sm text-red-400 -mt-3 mb-5">
-                Couldn't reach SoakinGarri AI. Please try again.
-              </p>
-            )}
-
-            <ActionPills labels={PILLS} />
+            <ActionPills labels={PILLS} onSelect={comingSoon} />
           </div>
 
           {/* bottom breathing room */}
