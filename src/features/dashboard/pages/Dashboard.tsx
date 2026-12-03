@@ -9,9 +9,8 @@ import {
   DashboardBackground,
   DashboardTopBar,
   PromptBox,
-  SuggestionCard,
 } from "../components";
-import { PILLS, SUGGESTIONS } from "../data";
+import { PILLS } from "../data";
 
 export const Dashboard: React.FC = () => {
   const { data: user } = useUser();
@@ -62,23 +61,6 @@ export const Dashboard: React.FC = () => {
             )}
 
             <ActionPills labels={PILLS} />
-
-            <div className="w-full max-w-2xl">
-              <h3 className="font-display font-semibold text-base text-white mb-3">
-                Suggested Discovery
-              </h3>
-
-              <div className="grid grid-cols-2 gap-3">
-                {SUGGESTIONS.map((s) => (
-                  <SuggestionCard
-                    key={s.title}
-                    suggestion={s}
-                    onSelect={() => submitPrompt(`${s.title}. ${s.desc}`)}
-                    disabled={askMutation.isPending}
-                  />
-                ))}
-              </div>
-            </div>
           </div>
 
           {/* bottom breathing room */}
