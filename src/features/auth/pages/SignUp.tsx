@@ -104,7 +104,6 @@ export const SignUp: React.FC = () => {
 
         <div className="mt-4 flex gap-4">
           <SocialButton provider="google" />
-          <SocialButton provider="apple" />
         </div>
       </div>
 

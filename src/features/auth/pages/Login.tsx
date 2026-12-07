@@ -113,7 +113,6 @@ export const Login: React.FC = () => {
         <AuthDivider label="Or continue with" />
         <div className="mt-4 flex gap-4">
           <SocialButton provider="google" />
-          <SocialButton provider="apple" />
         </div>
       </div>
 
