@@ -1,3 +1,3 @@
 // Static dashboard content.
 
-export const PILLS = ['Factorizer', 'Meme', 'Finance', 'InfiniteParts', 'ExamFlow', 'Afrosimulator'];
+export const PILLS = ['Factorizer', 'MemeGenerator', 'Finance', 'InfiniteParts', 'ExamFlow', 'AfroSimulator'];
