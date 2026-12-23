@@ -219,7 +219,7 @@ export const Chat: React.FC = () => {
         deleting={deleteMutation.isPending}
       />
 
-      <div className="relative z-10 flex-1 overflow-y-auto p-6 flex flex-col gap-6 custom-scrollbar pb-32">
+      <div className="relative z-10 flex-1 overflow-y-auto p-3 md:p-6 flex flex-col gap-6 custom-scrollbar pb-32">
         <div className="w-full max-w-4xl mx-auto flex flex-col gap-6 flex-1">
           {sessionNotFound ? (
             <ChatNotFound onNewChat={() => navigate(ROUTES.chat)} />

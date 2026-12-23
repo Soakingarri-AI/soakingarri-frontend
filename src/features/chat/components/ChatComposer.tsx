@@ -47,7 +47,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
   };
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 via-black/50 to-transparent z-20">
+    <div className="absolute bottom-0 left-0 right-0 p-3 md:p-6 bg-gradient-to-t from-black/80 via-black/50 to-transparent z-20">
       <div className="w-full max-w-3xl mx-auto glass-panel rounded-2xl p-2 flex flex-col gap-4 shadow-2xl shadow-black/50 border-white/10 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-white/5 to-white/0 pointer-events-none"></div>
 

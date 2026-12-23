@@ -12,10 +12,10 @@ export const ProfileSummaryCard: React.FC<{ user?: User }> = ({ user }) => {
     : '—';
 
   return (
-    <GlassCard className="flex items-center gap-8 p-6">
+    <GlassCard className="flex flex-col sm:flex-row items-center gap-5 sm:gap-8 p-5 md:p-6 text-center sm:text-left">
       <div className="relative">
-        <div className="w-32 h-32 rounded-full overflow-hidden border-2 border-gray-700 bg-emerald-800 flex items-center justify-center">
-          <span className="text-4xl font-bold text-white">{getInitials(user?.full_name)}</span>
+        <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-gray-700 bg-emerald-800 flex items-center justify-center">
+          <span className="text-3xl sm:text-4xl font-bold text-white">{getInitials(user?.full_name)}</span>
         </div>
         <button
           type="button"
@@ -27,20 +27,20 @@ export const ProfileSummaryCard: React.FC<{ user?: User }> = ({ user }) => {
         </button>
       </div>
 
-      <div className="flex-1">
-        <div className="flex items-center gap-4 mb-2">
-          <h2 className="text-3xl font-bold text-emerald-400 tracking-tight">{user?.full_name ?? '—'}</h2>
+      <div className="flex-1 min-w-0">
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-4 mb-2">
+          <h2 className="text-2xl sm:text-3xl font-bold text-emerald-400 tracking-tight">{user?.full_name ?? '—'}</h2>
           <span className="bg-amber-500 text-black text-xs font-bold px-3 py-1 rounded-full">Pro Member</span>
         </div>
 
-        <div className="flex items-center gap-2 text-gray-300 mb-4">
+        <div className="flex items-center justify-center sm:justify-start gap-2 text-gray-300 mb-4">
           <span className="text-sm font-medium">Rank</span>
           <Medal className="w-4 h-4 text-gray-400 ml-1" />
           <span className="text-sm">Star Pilot</span>
         </div>
 
-        <div className="flex items-center gap-6 text-sm text-gray-400">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 text-sm text-gray-400">
+          <div className="flex items-center gap-2 min-w-0 break-all">
             <Mail className="w-4 h-4" />
             {user?.email ?? '—'}
           </div>

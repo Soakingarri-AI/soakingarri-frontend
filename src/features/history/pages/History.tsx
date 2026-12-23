@@ -51,7 +51,7 @@ export const History: React.FC = () => {
         }
       />
 
-      <div className="relative z-10 flex-1 overflow-y-auto p-8 custom-scrollbar pb-24">
+      <div className="relative z-10 flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar pb-24">
         <div className="max-w-4xl mx-auto">
           {isLoading && <p className="text-sm text-gray-400">Loading your chats…</p>}
 
@@ -71,7 +71,7 @@ export const History: React.FC = () => {
                 <span className="text-sm font-semibold text-gray-400">{group.label}</span>
                 <div className="flex-1 h-px bg-white/5"></div>
               </div>
-              <div className="grid grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                 {group.sessions.map((session) => (
                   <HistoryCard
                     key={session.id}

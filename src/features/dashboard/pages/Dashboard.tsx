@@ -33,12 +33,12 @@ export const Dashboard: React.FC = () => {
       <DashboardBackground />
 
       <div className="relative z-10 flex flex-col h-full overflow-y-auto custom-scrollbar">
-        <div className="w-full max-w-4xl mx-auto px-6 py-6 flex flex-col min-h-full">
+        <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col min-h-full">
           <DashboardTopBar />
 
-          <div className="flex-1 flex flex-col items-center justify-center -mt-10">
+          <div className="flex-1 flex flex-col items-center justify-center sm:-mt-10">
             <h1
-              className="font-display font-bold text-3xl text-white text-center mb-8 drop-shadow-lg"
+              className="font-display font-bold text-2xl sm:text-3xl text-white text-center mb-6 sm:mb-8 drop-shadow-lg"
               style={{ textShadow: "0 2px 16px rgba(0,0,0,0.6)" }}
             >
               Welcome {firstName}, how may I help you today?

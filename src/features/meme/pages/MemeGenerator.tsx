@@ -189,12 +189,12 @@ export const MemeGenerator: React.FC = () => {
         actions={<NotificationsButton />}
       />
 
-      <div className="relative z-10 flex-1 overflow-y-auto p-8 custom-scrollbar pb-24">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="relative z-10 flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar pb-24">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
           {/* Left: pick a picture, write the caption */}
           <section className="flex flex-col gap-6">
             <div>
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <h2 className="text-sm font-semibold text-gray-300">1. Pick a picture or clip</h2>
                 <div className="flex gap-1" role="group" aria-label="Filter assets">
                   {KIND_FILTERS.map((f) => (
@@ -222,7 +222,7 @@ export const MemeGenerator: React.FC = () => {
               {assets.isSuccess && visibleAssets.length === 0 && (
                 <p className="text-sm text-gray-400">Nothing here yet.</p>
               )}
-              <div className="grid grid-cols-4 gap-3 max-h-80 overflow-y-auto custom-scrollbar pr-1">
+              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3 max-h-80 overflow-y-auto custom-scrollbar pr-1">
                 {visibleAssets.map((asset) => (
                   <AssetTile
                     key={asset.asset_id}
@@ -279,7 +279,7 @@ export const MemeGenerator: React.FC = () => {
 
           {/* Right: preview, the bowl while it renders, then the meme */}
           <section
-            className="relative rounded-2xl min-h-[360px] flex flex-col items-center justify-center p-6 overflow-hidden"
+            className="relative rounded-2xl min-h-[280px] md:min-h-[360px] flex flex-col items-center justify-center p-6 overflow-hidden"
             style={glass}
             aria-live="polite"
           >

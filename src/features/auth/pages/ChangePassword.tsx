@@ -55,7 +55,7 @@ export const ChangePassword: React.FC = () => {
     return (
       <>
         <div className="absolute inset-0 bg-[#070b14] z-0" />
-        <div className="relative z-10 flex-1 flex items-center justify-center p-8">
+        <div className="relative z-10 flex-1 flex items-center justify-center p-4 md:p-8">
           <GlassCard className="w-full max-w-md text-center">
             <IconCircle>
               <ShieldCheck className="w-6 h-6 text-emerald-500" />
@@ -92,7 +92,7 @@ export const ChangePassword: React.FC = () => {
         backLabel="Back to settings"
       />
 
-      <div className="relative z-10 flex-1 overflow-y-auto p-8 custom-scrollbar">
+      <div className="relative z-10 flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
         <div className="max-w-md mx-auto">
           <GlassCard className="flex flex-col gap-6">
             <div className="flex items-center gap-3">

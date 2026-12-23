@@ -45,12 +45,12 @@ export const Settings: React.FC = () => {
         }
       />
 
-      <div className="relative z-10 flex-1 overflow-y-auto p-8 custom-scrollbar">
-        <div className="max-w-5xl mx-auto flex gap-8">
-          <div className="flex-1 grid grid-cols-2 gap-6">
+      <div className="relative z-10 flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
+        <div className="max-w-5xl mx-auto flex flex-col lg:flex-row gap-6 lg:gap-8">
+          <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             <SettingsSection icon={Shield} title="Privacy & Security" subtitle="Data Visibility, 2FA, Permissions">
               <ToggleList labels={PRIVACY_TOGGLES} />
-              <div className="mt-auto pt-4 flex justify-end gap-2">
+              <div className="mt-auto pt-4 flex flex-wrap justify-end gap-2">
                 <button
                   onClick={() => navigate(ROUTES.changePassword)}
                   className="bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10 px-4 py-1.5 rounded text-xs font-semibold transition-colors flex items-center gap-1.5"

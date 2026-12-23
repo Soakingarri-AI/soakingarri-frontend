@@ -22,7 +22,7 @@ const CardTitle: React.FC<{ icon: LucideIcon; children: React.ReactNode; classNa
 );
 
 export const UsageLimitsCard: React.FC = () => (
-  <GlassCard className="col-span-2 p-6 flex flex-col gap-6">
+  <GlassCard className="md:col-span-2 p-5 md:p-6 flex flex-col gap-6">
     <div className="flex justify-between items-center">
       <CardTitle icon={Activity} className="">
         USAGE LIMITS
@@ -63,9 +63,9 @@ export const ActivityCard: React.FC = () => (
 );
 
 export const AchievementsCard: React.FC = () => (
-  <GlassCard className="col-span-2 p-6">
+  <GlassCard className="md:col-span-2 p-5 md:p-6">
     <CardTitle icon={Trophy}>ACHIEVEMENT</CardTitle>
-    <div className="grid grid-cols-4 gap-6">
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-6">
       {ACHIEVEMENT_TRACKS.flatMap((track) =>
         track.items.map((item) => (
           <div key={item.label} className="flex flex-col items-center text-center gap-3">

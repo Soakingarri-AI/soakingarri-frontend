@@ -9,7 +9,7 @@ interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export const GlassCard: React.FC<GlassCardProps> = ({
   children,
   className = '',
-  padding = 'p-8',
+  padding = 'p-5 md:p-8',
   ...rest
 }) => {
   return (

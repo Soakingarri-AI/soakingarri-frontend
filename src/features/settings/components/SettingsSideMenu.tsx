@@ -18,7 +18,7 @@ export const SettingsSideMenu: React.FC = () => {
   const comingSoon = useComingSoon();
 
   return (
-    <div className="w-64 space-y-3">
+    <div className="w-full lg:w-64 shrink-0 space-y-3">
       {PRIMARY_LINKS.map((item) => (
         <button
           key={item.label}
