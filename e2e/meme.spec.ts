@@ -132,3 +132,22 @@ test('says how to save the meme when storage blocks the download', async ({ page
 
   await expect(page.getByRole('alert')).toContainText("couldn't save it directly");
 });
+
+test('keeps soaking with moving dots while a slow render is still going', async ({ page }) => {
+  await mockMemeApi(page, ['queued']);
+  await page.goto('/meme-generator');
+
+  await page.getByRole('button', { name: 'img-001' }).click();
+  await page.getByLabel('2. Write your caption').fill('Slow one');
+  await page.getByRole('button', { name: 'Generate meme' }).click();
+
+  const status = page.getByRole('status');
+  await expect(status).toContainText('Letting it soak', { timeout: 10_000 });
+  await expect(status).toContainText(/Soaking\.{1,3}/, { timeout: 5_000 });
+  // The dots move: two different lengths show up while it waits.
+  const seen = new Set<string>();
+  await expect(async () => {
+    seen.add((await status.textContent())?.match(/Soaking(\.+)/)?.[1] ?? '');
+    expect(seen.size).toBeGreaterThan(1);
+  }).toPass({ timeout: 3_000 });
+});

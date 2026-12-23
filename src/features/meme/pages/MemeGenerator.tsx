@@ -25,6 +25,9 @@ const KIND_FILTERS: { label: string; kind?: AssetKind }[] = [
   { label: 'Clips', kind: 'clip' },
 ];
 const CAPTIONS = ['Catching your caption', 'Picking the perfect frame', 'Stirring in the jokes', 'Letting it soak'];
+/** Shown after the captions run out, for as long as the render takes. */
+const SOAKING = 'Soaking';
+const DOT_MS = 450;
 const CAPTION_MS = 2200;
 /** Give up waiting on a render after this long; the server may have dropped it. */
 const GIVE_UP_MS = 3 * 60 * 1000;
@@ -89,12 +92,35 @@ const AssetTile: React.FC<{ asset: MemeAsset; selected: boolean; onSelect: () =>
 
 /** Mixing captions, advancing like the chat's bowl and stopping on the last. */
 const MixingCaption: React.FC = () => {
+  // Steps past the last caption land on "Soaking", which waits with moving dots.
   const [step, setStep] = useState(0);
+  const [dots, setDots] = useState(1);
+  const soaking = step >= CAPTIONS.length;
+
   useEffect(() => {
-    const timer = setInterval(() => setStep((s) => Math.min(s + 1, CAPTIONS.length - 1)), CAPTION_MS);
+    const timer = setInterval(() => setStep((s) => Math.min(s + 1, CAPTIONS.length)), CAPTION_MS);
     return () => clearInterval(timer);
   }, []);
-  return <span className="text-sm font-medium text-gold">{CAPTIONS[step]}</span>;
+
+  useEffect(() => {
+    if (!soaking) return;
+    const timer = setInterval(() => setDots((d) => (d % 3) + 1), DOT_MS);
+    return () => clearInterval(timer);
+  }, [soaking]);
+
+  return (
+    <span aria-hidden="true" className="text-sm font-medium text-gold">
+      {soaking ? (
+        <>
+          {SOAKING}
+          {/* Fixed width, so the word doesn't shift as the dots change. */}
+          <span className="inline-block w-4 text-left">{'.'.repeat(dots)}</span>
+        </>
+      ) : (
+        CAPTIONS[step]
+      )}
+    </span>
+  );
 };
 
 export const MemeGenerator: React.FC = () => {
