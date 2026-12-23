@@ -17,6 +17,7 @@ import { Dashboard } from '@/features/dashboard';
 import { History } from '@/features/history';
 import { Settings } from '@/features/settings';
 import { Profile } from '@/features/profile';
+import { MemeGenerator } from '@/features/meme';
 import { ComingSoonPage } from '@/shared/ui';
 
 // Pages render inside a layout route, so a new page only needs a <Route> here
@@ -43,6 +44,7 @@ export const AppRouter: React.FC = () => (
         <Route path={ROUTES.settings} element={<Settings />} />
         <Route path={ROUTES.changePassword} element={<ChangePassword />} />
         <Route path={ROUTES.profile} element={<Profile />} />
+        <Route path={ROUTES.memeGenerator} element={<MemeGenerator />} />
         <Route
           path={ROUTES.discoveries}
           element={

@@ -12,6 +12,14 @@ export default defineConfig({
   },
   server: {
     proxy: {
+      // The meme API is a separate service with no CORS. Listed before /api so
+      // it wins; strips the prefix, as the production rewrite does.
+      '/api/memegen': {
+        target: 'https://memeapi.soakingarri.com',
+        changeOrigin: true,
+        secure: true,
+        rewrite: (path) => path.replace(/^\/api\/memegen/, ''),
+      },
       // All /api requests are proxied to the real API during local dev.
       // This avoids CORS entirely — the browser only ever talks to localhost.
       '/api': {

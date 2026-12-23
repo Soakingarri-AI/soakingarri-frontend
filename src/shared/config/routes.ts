@@ -19,6 +19,7 @@ export const ROUTES = {
   settings: '/settings',
   changePassword: '/change-password',
   profile: '/profile',
+  memeGenerator: '/meme-generator',
   discoveries: '/discoveries',
   saved: '/saved',
 } as const;

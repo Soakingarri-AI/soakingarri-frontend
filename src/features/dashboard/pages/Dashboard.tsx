@@ -11,7 +11,7 @@ import {
   DashboardTopBar,
   PromptBox,
 } from "../components";
-import { PILLS } from "../data";
+import { PILLS, PILL_ROUTES } from "../data";
 
 export const Dashboard: React.FC = () => {
   const { data: user } = useUser();
@@ -50,7 +50,14 @@ export const Dashboard: React.FC = () => {
               onSubmit={submitPrompt}
             />
 
-            <ActionPills labels={PILLS} onSelect={comingSoon} />
+            <ActionPills
+              labels={PILLS}
+              onSelect={(label) => {
+                const route = PILL_ROUTES[label];
+                if (route) navigate(route);
+                else comingSoon(label);
+              }}
+            />
           </div>
 
           {/* bottom breathing room */}

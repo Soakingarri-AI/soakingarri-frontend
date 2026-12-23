@@ -14,3 +14,5 @@ export {
 } from './api/useUploads';
 export type * from './api/types';
 export type { ChatHandoff } from './types';
+export { useBowl, type BowlState } from './hooks/useBowl';
+export { ChatBackground } from './components/ChatStates';

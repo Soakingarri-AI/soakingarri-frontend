@@ -1,5 +1,15 @@
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
+// Always same-origin: the meme API has no CORS, so it is only reachable through
+// the /api/memegen proxy, never directly. See memeClient.ts.
+export const MEME_API_BASE_URL = '/api/memegen';
+
+export const MEME_ENDPOINTS = {
+  ASSETS: '/assets',
+  MEMES: '/memes',
+  MEME: (memeId: string) => `/memes/${memeId}`,
+};
+
 export const AUTH_ENDPOINTS = {
   REGISTER: '/api/v1/auth/register',
   VERIFY_EMAIL: '/api/v1/auth/verify-email',
