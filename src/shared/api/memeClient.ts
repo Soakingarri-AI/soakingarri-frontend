@@ -28,7 +28,24 @@ memeClient.interceptors.request.use((config) => {
 // A second 401 is passed on to the caller to show, not treated as a logout:
 // the meme API can refuse a session the main API still accepts.
 memeClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    // A host with no /api/memegen proxy answers with the app's own index.html
+    // (status 200), which would read as "no assets". Treat it as the failure it is.
+    const type = String(response.headers['content-type'] ?? '');
+    if (!type.includes('application/json')) {
+      return Promise.reject(
+        Object.assign(new Error('The meme service is not reachable from this site.'), {
+          config: response.config,
+          response: {
+            ...response,
+            status: 502,
+            data: { detail: 'The meme service is not reachable from this site right now.' },
+          },
+        })
+      );
+    }
+    return response;
+  },
   async (error) => {
     const original = error.config;
     if (error.response?.status !== 401 || !original || original._retry) {

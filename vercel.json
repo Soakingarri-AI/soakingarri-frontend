@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/api/memegen/:path*", "destination": "https://memeapi.soakingarri.com/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
