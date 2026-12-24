@@ -312,9 +312,9 @@ export const MemeGenerator: React.FC = () => {
                   className="max-h-[420px] w-auto max-w-full rounded-xl"
                 />
                 <div className="flex flex-wrap justify-center gap-3">
-                 <Button variant="gold" href={`/api/memegen/memes/${memeId}/download`} icon={<Download size={16} />}>
-                  Download
-                 </Button>
+                  <Button variant="gold" href={`/api/memegen/memes/${memeId}/download`} icon={<Download size={16} />}>
+                    Download
+                  </Button>
                   <Button
                     variant="outline"
                     href={outputUrl}
@@ -328,6 +328,8 @@ export const MemeGenerator: React.FC = () => {
                     Make another
                   </Button>
                 </div>
+              </div>
+            )}
 
             {!bowl && !outputUrl && (
               <>
