@@ -8,7 +8,6 @@ import { Button, GarriBowl, NotificationsButton, PageHeader } from '@/shared/ui'
 import {
   assetLabel,
   assetPreviewUrl,
-  downloadMeme,
   isMemeDone,
   isMemeFailed,
   isVideoUrl,
@@ -136,8 +135,6 @@ export const MemeGenerator: React.FC = () => {
   const [memeId, setMemeId] = useState<string>();
   const [error, setError] = useState<string>();
   const [startedAt, setStartedAt] = useState(0);
-  const [downloading, setDownloading] = useState(false);
-  const [downloadFailed, setDownloadFailed] = useState(false);
 
   const meme = useMeme(memeId);
   const done = isMemeDone(meme.data);
@@ -182,7 +179,6 @@ export const MemeGenerator: React.FC = () => {
   };
 
   const startOver = () => {
-    setDownloadFailed(false);
     clear();
     setMemeId(undefined);
     setError(undefined);
@@ -191,16 +187,6 @@ export const MemeGenerator: React.FC = () => {
 
   const outputUrl = done ? meme.data?.output_url : undefined;
 
-  const download = async () => {
-    if (!outputUrl) return;
-    setDownloading(true);
-    setDownloadFailed(false);
-    try {
-      setDownloadFailed((await downloadMeme(outputUrl, meme.data?.text ?? trimmed)) === 'failed');
-    } finally {
-      setDownloading(false);
-    }
-  };
   // While the bowl is out the result waits, hidden, and is then poured in.
   const resultClass = bowl?.phase === 'pouring' ? 'answer-poured' : bowl ? 'hidden' : '';
   const selectedUrl = selected && assetPreviewUrl(selected);
@@ -326,7 +312,7 @@ export const MemeGenerator: React.FC = () => {
                   className="max-h-[420px] w-auto max-w-full rounded-xl"
                 />
                 <div className="flex flex-wrap justify-center gap-3">
-                  <Button variant="gold" onClick={download} loading={downloading} icon={<Download size={16} />}>
+                  <Button variant="gold" href={`/api/memegen/memes/${memeId}/download`} icon={<Download size={16} />}>
                     Download
                   </Button>
                   <Button
@@ -342,12 +328,6 @@ export const MemeGenerator: React.FC = () => {
                     Make another
                   </Button>
                 </div>
-                {downloadFailed && (
-                  <p role="alert" className="text-xs text-gray-300 text-center max-w-sm">
-                    Your browser couldn't save it directly. Use Open full size, then right-click
-                    the meme and choose Save as.
-                  </p>
-                )}
               </div>
             )}
 
