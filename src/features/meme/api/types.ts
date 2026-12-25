@@ -44,6 +44,7 @@ export interface Meme {
   error: string | null;
   /** Present once status is "done". */
   output_url?: string;
+  view_url?: string;
 }
 
 export const CAPTION_MAX_LENGTH = 200;

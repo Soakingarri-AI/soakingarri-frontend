@@ -2,10 +2,11 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Checkbox } from "antd";
 import { Mail } from "lucide-react";
-import { Button, FormError, Input, LoadingScreen, SocialButton } from "@/shared/ui";
+import { GoogleLogin } from "@react-oauth/google";
+import { Button, FormError, Input, LoadingScreen } from "@/shared/ui";
 import { getErrorMessage, getStatus } from "@/shared/api/errors";
 import { ROUTES, withQuery } from "@/shared/config/routes";
-import { useLogin, isEmailNotVerifiedError } from "../api/useAuth";
+import { useLogin, useGoogleSignIn, isEmailNotVerifiedError } from "../api/useAuth";
 import { AuthDivider } from "../components";
 
 export const Login: React.FC = () => {
@@ -17,6 +18,18 @@ export const Login: React.FC = () => {
   const [showLoader, setShowLoader] = useState(false);
   const navigate = useNavigate();
   const loginMutation = useLogin();
+  const googleMutation = useGoogleSignIn();
+
+  const handleGoogle = (credential?: string) => {
+    if (!credential) return;
+    setShowLoader(true);
+    googleMutation.mutate(credential, {
+      onError: (error) => {
+        setShowLoader(false);
+        console.error("Google sign-in failed:", error);
+      },
+    });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,7 +65,7 @@ export const Login: React.FC = () => {
     <>
       {showLoader && (
         <LoadingScreen
-          ready={loginMutation.isSuccess}
+          ready={loginMutation.isSuccess || googleMutation.isSuccess}
           onDone={() => navigate(ROUTES.dashboard, { replace: true })}
         />
       )}
@@ -111,17 +124,27 @@ export const Login: React.FC = () => {
 
       <div className="mt-6 short:mt-5">
         <AuthDivider label="Or continue with" />
-        <div className="mt-4 flex gap-4">
-          <SocialButton provider="google" />
+        <div className="mt-4 flex justify-center">
+          <GoogleLogin
+            onSuccess={({ credential }) => handleGoogle(credential)}
+            onError={() => console.error("Google sign-in was cancelled or failed")}
+            theme="filled_black"
+            shape="pill"
+            text="continue_with"
+            width="320"
+          />
         </div>
-      </div>
+        {googleMutation.isError && !showLoader && (
+          <FormError>Google sign-in failed. Please try again.</FormError>
+        )}
 
-      <p className="mt-6 short:mt-5 text-center text-sm text-white/55">
-        Don't have an account?{" "}
-        <Link to={ROUTES.signup} className="text-gold hover:text-gold-light font-medium transition-colors">
-          Sign up
-        </Link>
-      </p>
+        <p className="mt-6 short:mt-5 text-center text-sm text-white/55">
+          Don't have an account?{" "}
+          <Link to={ROUTES.signup} className="text-gold hover:text-gold-light font-medium transition-colors">
+            Sign up
+          </Link>
+        </p>
+      </div>
     </>
   );
 };

@@ -21,6 +21,17 @@ const mockMemeApi = async (page: Page, statuses: string[]) => {
     route.fulfill({ status: 404, json: { detail: `Not mocked: ${route.request().url()}` } })
   );
   await page.route('https://cdn.test/**', (route) => route.fulfill({ body: PNG, contentType: 'image/png', headers: { 'Access-Control-Allow-Origin': '*' } }));
+  // The finished file is served as a download, as the real signed link is
+  await page.route('https://cdn.test/meme-1.png', (route) =>
+    route.fulfill({
+      body: PNG,
+      contentType: 'image/png',
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Content-Disposition': 'attachment; filename="soakingarri-meme-meme-1.png"',
+      },
+    })
+  );
   await page.route('**/api/memegen/assets', (route) => route.fulfill({ json: assets }));
   await page.route('**/api/memegen/memes', (route) =>
     route.fulfill({ status: 202, json: { id: 'meme-1', status: 'queued', status_url: '/memes/meme-1' } })
@@ -36,7 +47,9 @@ const mockMemeApi = async (page: Page, statuses: string[]) => {
         position: 'top',
         status,
         error: status === 'failed' ? 'Font missing' : null,
-        ...(status === 'done' ? { output_url: 'https://cdn.test/meme-1.png' } : {}),
+        ...(status === 'done'
+          ? { output_url: 'https://cdn.test/meme-1.png', view_url: 'https://cdn.test/meme-1.png' }
+          : {}),
       },
     });
   });
@@ -85,7 +98,7 @@ test('makes a meme, showing the bowl while it renders', async ({ page }) => {
 
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download' }).click();
-  expect((await download).suggestedFilename()).toBe('meme-when-garri-soaks.png');
+  expect((await download).suggestedFilename()).toBe('soakingarri-meme-meme-1.png');
 
   await page.getByRole('button', { name: 'Make another' }).click();
   await expect(page.getByRole('img', { name: 'Meme: When garri soaks' })).toBeHidden();
@@ -114,23 +127,27 @@ test('explains a refused sign-in instead of logging the user out', async ({ page
   await expect(page).toHaveURL('/meme-generator');
 });
 
-test('says how to save the meme when storage blocks the download', async ({ page }) => {
+test('saves the meme as a download even when scripts cannot fetch the file', async ({ page }) => {
   await mockMemeApi(page, ['done']);
-  // Like the real bucket today: the file shows in <img>, but a script's fetch of
-  // it is refused (no CORS). Playwright's mocks pass CORS, so fail the fetch itself.
+  // Like the real bucket: it has no CORS rules, so a script's fetch is refused.
+  // The Download link is a normal navigation, which the browser saves as a file.
   await page.route('https://cdn.test/meme-1.png', (route) =>
     route.request().resourceType() === 'fetch'
       ? route.abort('accessdenied')
-      : route.fulfill({ body: PNG, contentType: 'image/png' })
+      : route.fulfill({
+          body: PNG,
+          contentType: 'image/png',
+          headers: { 'Content-Disposition': 'attachment; filename="soakingarri-meme-meme-1.png"' },
+        })
   );
   await page.goto('/meme-generator');
 
   await page.getByRole('button', { name: 'img-001' }).click();
   await page.getByLabel('2. Write your caption').fill('When garri soaks');
   await page.getByRole('button', { name: 'Generate meme' }).click();
+  const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download' }).click({ timeout: 15_000 });
-
-  await expect(page.getByRole('alert')).toContainText("couldn't save it directly");
+  expect((await download).suggestedFilename()).toBe('soakingarri-meme-meme-1.png');
 });
 
 test('keeps soaking with moving dots while a slow render is still going', async ({ page }) => {

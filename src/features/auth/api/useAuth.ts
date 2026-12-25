@@ -51,6 +51,23 @@ export const useLogin = () => {
   });
 };
 
+// Google Sign-In Hook — exchanges a Google ID token for a session.
+// Creates the account on first use, so it covers sign-up too.
+export const useGoogleSignIn = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (credential: string) => {
+      const { data } = await apiClient.post<AuthSession>(AUTH_ENDPOINTS.GOOGLE, { credential });
+      return data;
+    },
+    onSuccess: (data) => {
+      setTokens(data);
+      queryClient.setQueryData(authKeys.me(), data.user);
+    },
+  });
+};
+
 // Verify Email Hook — redeems the emailed link and signs the user straight in
 export const useVerifyEmail = () => {
   const queryClient = useQueryClient();

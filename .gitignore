@@ -29,3 +29,8 @@ key/frontend-sg.pem
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Local environment (secrets/config). Copy .env.example to .env to run locally.
+.env
+.env.*
+!.env.example

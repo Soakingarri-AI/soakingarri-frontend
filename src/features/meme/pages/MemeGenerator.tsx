@@ -8,7 +8,6 @@ import { Button, GarriBowl, NotificationsButton, PageHeader } from '@/shared/ui'
 import {
   assetLabel,
   assetPreviewUrl,
-  downloadMeme,
   isMemeDone,
   isMemeFailed,
   isVideoUrl,
@@ -24,6 +23,8 @@ const KIND_FILTERS: { label: string; kind?: AssetKind }[] = [
   { label: 'Images', kind: 'image' },
   { label: 'Clips', kind: 'clip' },
 ];
+/** Pictures shown per page, so the grid stays readable on phones. */
+const PAGE_SIZE = 10;
 const CAPTIONS = ['Catching your caption', 'Picking the perfect frame', 'Stirring in the jokes', 'Letting it soak'];
 /** Shown after the captions run out, for as long as the render takes. */
 const SOAKING = 'Soaking';
@@ -130,19 +131,21 @@ export const MemeGenerator: React.FC = () => {
   const { bowl, mix, pour, clear } = useBowl();
 
   const [kind, setKind] = useState<AssetKind | undefined>();
+  const [page, setPage] = useState(0);
   const [assetId, setAssetId] = useState<string>();
   const [caption, setCaption] = useState('');
   const [position, setPosition] = useState<CaptionPosition>('bottom');
   const [memeId, setMemeId] = useState<string>();
   const [error, setError] = useState<string>();
   const [startedAt, setStartedAt] = useState(0);
-  const [downloading, setDownloading] = useState(false);
-  const [downloadFailed, setDownloadFailed] = useState(false);
 
   const meme = useMeme(memeId);
   const done = isMemeDone(meme.data);
   const making = !!bowl || createMeme.isPending || (!!memeId && !done && !error);
   const visibleAssets = (assets.data ?? []).filter((a) => !kind || a.kind === kind);
+  const pageCount = Math.max(1, Math.ceil(visibleAssets.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount - 1);
+  const pageAssets = visibleAssets.slice(currentPage * PAGE_SIZE, currentPage * PAGE_SIZE + PAGE_SIZE);
   const selected = assets.data?.find((a) => a.asset_id === assetId);
   const trimmed = caption.trim();
 
@@ -182,7 +185,6 @@ export const MemeGenerator: React.FC = () => {
   };
 
   const startOver = () => {
-    setDownloadFailed(false);
     clear();
     setMemeId(undefined);
     setError(undefined);
@@ -191,16 +193,7 @@ export const MemeGenerator: React.FC = () => {
 
   const outputUrl = done ? meme.data?.output_url : undefined;
 
-  const download = async () => {
-    if (!outputUrl) return;
-    setDownloading(true);
-    setDownloadFailed(false);
-    try {
-      setDownloadFailed((await downloadMeme(outputUrl, meme.data?.text ?? trimmed)) === 'failed');
-    } finally {
-      setDownloading(false);
-    }
-  };
+
   // While the bowl is out the result waits, hidden, and is then poured in.
   const resultClass = bowl?.phase === 'pouring' ? 'answer-poured' : bowl ? 'hidden' : '';
   const selectedUrl = selected && assetPreviewUrl(selected);
@@ -228,7 +221,10 @@ export const MemeGenerator: React.FC = () => {
                       key={f.label}
                       type="button"
                       aria-pressed={kind === f.kind}
-                      onClick={() => setKind(f.kind)}
+                      onClick={() => {
+                        setKind(f.kind);
+                        setPage(0);
+                      }}
                       className={`px-3 py-1 rounded-lg text-xs font-medium ${
                         kind === f.kind ? 'bg-gold text-black' : 'text-[#DBFCFF] hover:bg-white/10'
                       }`}
@@ -248,8 +244,8 @@ export const MemeGenerator: React.FC = () => {
               {assets.isSuccess && visibleAssets.length === 0 && (
                 <p className="text-sm text-gray-400">Nothing here yet.</p>
               )}
-              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3 max-h-80 overflow-y-auto custom-scrollbar pr-1">
-                {visibleAssets.map((asset) => (
+              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3">
+                {pageAssets.map((asset) => (
                   <AssetTile
                     key={asset.asset_id}
                     asset={asset}
@@ -258,6 +254,29 @@ export const MemeGenerator: React.FC = () => {
                   />
                 ))}
               </div>
+              {visibleAssets.length > PAGE_SIZE && (
+                <nav aria-label="Pictures pages" className="mt-3 flex items-center justify-between gap-2 text-xs text-[#DBFCFF]">
+                  <button
+                    type="button"
+                    onClick={() => setPage(Math.max(0, currentPage - 1))}
+                    disabled={currentPage === 0}
+                    className="px-3 py-1 rounded-lg font-medium hover:bg-white/10 disabled:opacity-40 disabled:hover:bg-transparent"
+                  >
+                    Previous
+                  </button>
+                  <span aria-live="polite">
+                    Page {currentPage + 1} of {pageCount} · {visibleAssets.length} pictures
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setPage(Math.min(pageCount - 1, currentPage + 1))}
+                    disabled={currentPage >= pageCount - 1}
+                    className="px-3 py-1 rounded-lg font-medium hover:bg-white/10 disabled:opacity-40 disabled:hover:bg-transparent"
+                  >
+                    Next
+                  </button>
+                </nav>
+              )}
             </div>
 
             <div>
@@ -326,12 +345,16 @@ export const MemeGenerator: React.FC = () => {
                   className="max-h-[420px] w-auto max-w-full rounded-xl"
                 />
                 <div className="flex flex-wrap justify-center gap-3">
-                  <Button variant="gold" onClick={download} loading={downloading} icon={<Download size={16} />}>
+                  <Button
+                    variant="gold"
+                    onClick={() => outputUrl && window.location.assign(outputUrl)}
+                    icon={<Download size={16} />}
+                  >
                     Download
                   </Button>
                   <Button
                     variant="outline"
-                    href={outputUrl}
+                    href={meme.data?.view_url}
                     target="_blank"
                     rel="noopener noreferrer"
                     icon={<ExternalLink size={16} />}
@@ -342,12 +365,6 @@ export const MemeGenerator: React.FC = () => {
                     Make another
                   </Button>
                 </div>
-                {downloadFailed && (
-                  <p role="alert" className="text-xs text-gray-300 text-center max-w-sm">
-                    Your browser couldn't save it directly. Use Open full size, then right-click
-                    the meme and choose Save as.
-                  </p>
-                )}
               </div>
             )}
 

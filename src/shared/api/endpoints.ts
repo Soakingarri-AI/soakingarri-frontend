@@ -15,6 +15,7 @@ export const AUTH_ENDPOINTS = {
   VERIFY_EMAIL: '/api/v1/auth/verify-email',
   VERIFY_EMAIL_RESEND: '/api/v1/auth/verify-email/resend',
   LOGIN: '/api/v1/auth/login',
+  GOOGLE: '/api/v1/auth/google',
   REFRESH: '/api/v1/auth/refresh',
   LOGOUT: '/api/v1/auth/logout',
   ME: '/api/v1/auth/me',
