@@ -36,7 +36,9 @@ const mockMemeApi = async (page: Page, statuses: string[]) => {
         position: 'top',
         status,
         error: status === 'failed' ? 'Font missing' : null,
-        ...(status === 'done' ? { output_url: 'https://cdn.test/meme-1.png' } : {}),
+        ...(status === 'done'
+          ? { output_url: 'https://cdn.test/meme-1.png', view_url: 'https://cdn.test/meme-1.png' }
+          : {}),
       },
     });
   });
