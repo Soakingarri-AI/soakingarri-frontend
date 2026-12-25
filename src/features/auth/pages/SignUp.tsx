@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Button, FormError, Input, SocialButton, useComingSoon } from "@/shared/ui";
+import { Button, FormError, Input, LoadingScreen, useComingSoon } from "@/shared/ui";
 import { getFieldMessage, getStatus } from "@/shared/api/errors";
 import { ROUTES, withQuery } from "@/shared/config/routes";
-import { useRegister } from "../api/useAuth";
+import { GoogleLogin } from "@react-oauth/google";
+import { useRegister, useGoogleSignIn } from "../api/useAuth";
 import { AuthDivider, PasswordHint } from "../components";
 
 export const SignUp: React.FC = () => {
@@ -13,6 +14,19 @@ export const SignUp: React.FC = () => {
   const navigate = useNavigate();
   const comingSoon = useComingSoon();
   const registerMutation = useRegister();
+  const googleMutation = useGoogleSignIn();
+  const [showLoader, setShowLoader] = useState(false);
+
+  const handleGoogle = (credential?: string) => {
+    if (!credential) return;
+    setShowLoader(true);
+    googleMutation.mutate(credential, {
+      onError: (error) => {
+        setShowLoader(false);
+        console.error("Google sign-up failed:", error);
+      },
+    });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,13 +52,19 @@ export const SignUp: React.FC = () => {
     status === 409
       ? "That email is already registered. Try logging in instead."
       : getFieldMessage(registerMutation.error, "password") ??
-        getFieldMessage(registerMutation.error, "email") ??
-        (status === 422
-          ? "Please check your details and try again."
-          : "Failed to register. Please try again.");
+      getFieldMessage(registerMutation.error, "email") ??
+      (status === 422
+        ? "Please check your details and try again."
+        : "Failed to register. Please try again.");
 
   return (
     <>
+      {showLoader && (
+        <LoadingScreen
+          ready={googleMutation.isSuccess}
+          onDone={() => navigate(ROUTES.dashboard, { replace: true })}
+        />
+      )}
       <div className="text-center mb-6 short:mb-4">
         <h2 className="text-3xl short:text-2xl font-bold text-white mb-1.5 tracking-tight">
           Create your account
@@ -102,9 +122,19 @@ export const SignUp: React.FC = () => {
       <div className="mt-6 short:mt-4">
         <AuthDivider label="Or continue with" />
 
-        <div className="mt-4 flex gap-4">
-          <SocialButton provider="google" />
+        <div className="mt-4 flex justify-center">
+          <GoogleLogin
+            onSuccess={({ credential }) => handleGoogle(credential)}
+            onError={() => console.error("Google sign-up was cancelled or failed")}
+            theme="filled_black"
+            shape="pill"
+            text="signup_with"
+            width="320"
+          />
         </div>
+        {googleMutation.isError && !showLoader && (
+          <FormError>Google sign-up failed. Please try again.</FormError>
+        )}
       </div>
 
       <p className="mt-6 short:mt-4 text-center text-sm text-white/55">
