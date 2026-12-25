@@ -8,7 +8,6 @@ import { Button, GarriBowl, NotificationsButton, PageHeader } from '@/shared/ui'
 import {
   assetLabel,
   assetPreviewUrl,
-  downloadMeme,
   isMemeDone,
   isMemeFailed,
   isVideoUrl,
@@ -138,7 +137,6 @@ export const MemeGenerator: React.FC = () => {
   const [position, setPosition] = useState<CaptionPosition>('bottom');
   const [memeId, setMemeId] = useState<string>();
   const [error, setError] = useState<string>();
-  const [saveNote, setSaveNote] = useState<string>();
   const [startedAt, setStartedAt] = useState(0);
 
   const meme = useMeme(memeId);
@@ -190,23 +188,11 @@ export const MemeGenerator: React.FC = () => {
     clear();
     setMemeId(undefined);
     setError(undefined);
-    setSaveNote(undefined);
     createMeme.reset();
   };
 
   const outputUrl = done ? meme.data?.output_url : undefined;
 
-  // Saves through a fetch, so a blocked download is reported instead of failing silently.
-  const saveMeme = async () => {
-    if (!outputUrl) return;
-    setSaveNote(undefined);
-    const result = await downloadMeme(outputUrl, meme.data?.text ?? '');
-    if (result === 'failed') {
-      setSaveNote(
-        "Your browser couldn't save it directly. Use Open full size, then press and hold the picture to save it."
-      );
-    }
-  };
 
   // While the bowl is out the result waits, hidden, and is then poured in.
   const resultClass = bowl?.phase === 'pouring' ? 'answer-poured' : bowl ? 'hidden' : '';
@@ -359,7 +345,11 @@ export const MemeGenerator: React.FC = () => {
                   className="max-h-[420px] w-auto max-w-full rounded-xl"
                 />
                 <div className="flex flex-wrap justify-center gap-3">
-                  <Button variant="gold" onClick={saveMeme} icon={<Download size={16} />}>
+                  <Button
+                    variant="gold"
+                    onClick={() => outputUrl && window.location.assign(outputUrl)}
+                    icon={<Download size={16} />}
+                  >
                     Download
                   </Button>
                   <Button
@@ -375,11 +365,6 @@ export const MemeGenerator: React.FC = () => {
                     Make another
                   </Button>
                 </div>
-                {saveNote && (
-                  <p role="alert" className="text-sm text-red-400 text-center max-w-sm">
-                    {saveNote}
-                  </p>
-                )}
               </div>
             )}
 
