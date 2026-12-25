@@ -23,6 +23,8 @@ const KIND_FILTERS: { label: string; kind?: AssetKind }[] = [
   { label: 'Images', kind: 'image' },
   { label: 'Clips', kind: 'clip' },
 ];
+/** Pictures shown per page, so the grid stays readable on phones. */
+const PAGE_SIZE = 10;
 const CAPTIONS = ['Catching your caption', 'Picking the perfect frame', 'Stirring in the jokes', 'Letting it soak'];
 /** Shown after the captions run out, for as long as the render takes. */
 const SOAKING = 'Soaking';
@@ -129,6 +131,7 @@ export const MemeGenerator: React.FC = () => {
   const { bowl, mix, pour, clear } = useBowl();
 
   const [kind, setKind] = useState<AssetKind | undefined>();
+  const [page, setPage] = useState(0);
   const [assetId, setAssetId] = useState<string>();
   const [caption, setCaption] = useState('');
   const [position, setPosition] = useState<CaptionPosition>('bottom');
@@ -140,6 +143,9 @@ export const MemeGenerator: React.FC = () => {
   const done = isMemeDone(meme.data);
   const making = !!bowl || createMeme.isPending || (!!memeId && !done && !error);
   const visibleAssets = (assets.data ?? []).filter((a) => !kind || a.kind === kind);
+  const pageCount = Math.max(1, Math.ceil(visibleAssets.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount - 1);
+  const pageAssets = visibleAssets.slice(currentPage * PAGE_SIZE, currentPage * PAGE_SIZE + PAGE_SIZE);
   const selected = assets.data?.find((a) => a.asset_id === assetId);
   const trimmed = caption.trim();
 
@@ -214,7 +220,10 @@ export const MemeGenerator: React.FC = () => {
                       key={f.label}
                       type="button"
                       aria-pressed={kind === f.kind}
-                      onClick={() => setKind(f.kind)}
+                      onClick={() => {
+                        setKind(f.kind);
+                        setPage(0);
+                      }}
                       className={`px-3 py-1 rounded-lg text-xs font-medium ${
                         kind === f.kind ? 'bg-gold text-black' : 'text-[#DBFCFF] hover:bg-white/10'
                       }`}
@@ -234,8 +243,8 @@ export const MemeGenerator: React.FC = () => {
               {assets.isSuccess && visibleAssets.length === 0 && (
                 <p className="text-sm text-gray-400">Nothing here yet.</p>
               )}
-              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3 max-h-80 overflow-y-auto custom-scrollbar pr-1">
-                {visibleAssets.map((asset) => (
+              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3">
+                {pageAssets.map((asset) => (
                   <AssetTile
                     key={asset.asset_id}
                     asset={asset}
@@ -244,6 +253,29 @@ export const MemeGenerator: React.FC = () => {
                   />
                 ))}
               </div>
+              {visibleAssets.length > PAGE_SIZE && (
+                <nav aria-label="Pictures pages" className="mt-3 flex items-center justify-between gap-2 text-xs text-[#DBFCFF]">
+                  <button
+                    type="button"
+                    onClick={() => setPage(Math.max(0, currentPage - 1))}
+                    disabled={currentPage === 0}
+                    className="px-3 py-1 rounded-lg font-medium hover:bg-white/10 disabled:opacity-40 disabled:hover:bg-transparent"
+                  >
+                    Previous
+                  </button>
+                  <span aria-live="polite">
+                    Page {currentPage + 1} of {pageCount} · {visibleAssets.length} pictures
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setPage(Math.min(pageCount - 1, currentPage + 1))}
+                    disabled={currentPage >= pageCount - 1}
+                    className="px-3 py-1 rounded-lg font-medium hover:bg-white/10 disabled:opacity-40 disabled:hover:bg-transparent"
+                  >
+                    Next
+                  </button>
+                </nav>
+              )}
             </div>
 
             <div>
